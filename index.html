@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DnK_Project — Indie Software & Games</title>
+  <title>DnK_Project — Indie Software &amp; Games</title>
   <meta name="description" content="Official developer page for DnK_Project. Makers of PROMPT.EXE for Android." />
   <style>
     :root {
@@ -120,4 +120,60 @@
       text-decoration: none;
       border-bottom: 1px solid transparent;
     }
-    .links-row a
+    .links-row a:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    footer {
+      padding: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">DnK_Project // Developer Hub</span>
+      <h1>Software, Tools &amp; Idle Games</h1>
+      <p>Independent projects built in Purwakarta, Indonesia. Home of PROMPT.EXE for Android.</p>
+    </header>
+
+    <section>
+      <h2>Featured Release</h2>
+      <div class="card">
+        <div class="card-header">
+          <h3>PROMPT.EXE</h3>
+          <span class="mono">Android · Idle / Incremental</span>
+        </div>
+        <p>
+          Boot a local 7B model, manage thermal load, survive rogue packet anomalies, and scale all the way to a Matrioshka Core. Free to play with optional rewarded boosts.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/santz1994/prompt_exe/releases" target="_blank" rel="noopener">Download APK / Releases</a>
+          <a class="btn" href="https://github.com/santz1994/prompt_exe" target="_blank" rel="noopener">Source Repository</a>
+          <a class="btn" href="https://github.com/santz1994/prompt_exe/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener">Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links &amp; Verification</h2>
+      <div class="links-row">
+        <a href="https://github.com/santz1994" target="_blank" rel="noopener">GitHub Profile</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="https://github.com/santz1994/prompt_exe/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener">PROMPT.EXE Privacy Policy</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 DnK_Project</span>
+      <span class="mono">santz1994.github.io</span>
+    </footer>
+  </div>
+</body>
+</html>
