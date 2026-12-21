@@ -3,177 +3,644 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DnK_Project — Indie Software &amp; Games</title>
-  <meta name="description" content="Official developer page for DnK_Project. Makers of PROMPT.EXE for Android." />
+  <title>DnK_Project — PROMPT.EXE</title>
+  <meta name="description" content="PROMPT.EXE — Industrial dark-mode incremental game for Android by DnK_Project. Boot a 7B model, manage thermals, scale to a Matrioshka Core." />
+  <link rel="icon" type="image/png" href="icon.png" />
   <style>
     :root {
       --bg: #0d1117;
-      --surface: #141921;
-      --border: #242c38;
+      --surface: #12161e;
+      --inset: #090c11;
+      --line: #232a35;
       --text: #e6edf3;
-      --muted: #8b949e;
+      --muted: #7d8590;
       --accent: #10b981;
-      --accent-dim: rgba(16, 185, 129, 0.12);
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --cyan: #06b6d4;
+      --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1.25rem;
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 760px;
+
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
+      padding: 0 20px;
     }
-    header {
-      padding: 2.5rem 0 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .tag {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 0.2rem 0.6rem;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    header p {
-      color: var(--muted);
-      margin-top: 0.5rem;
-      max-width: 56ch;
-    }
-    section {
-      padding: 2rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .card {
+
+    /* Top Hardware Nav */
+    .topbar {
+      border-bottom: 1px solid var(--line);
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
     }
-    .card-header {
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero Spec Grid */
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 740px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 36px 0 32px;
+        gap: 28px;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 50ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--surface);
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--muted);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #05160e;
+      border-color: var(--accent);
+      border-bottom: 3px solid #0a7a55;
+    }
+
+    .btn-primary:hover {
+      border-color: #16c78d;
+      background: #16c78d;
+    }
+
+    .meta-strip {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Hardware Unit Preview */
+    .unit {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 16px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .unit-head .live { color: var(--accent); font-weight: 700; }
+
+    .unit-readout {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.75rem;
+      margin-bottom: 12px;
     }
-    .card h3 {
-      font-size: 1.25rem;
+
+    .unit-tokens {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .unit-credits {
+      font-size: 0.9rem;
       font-weight: 700;
-    }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
       color: var(--accent);
     }
-    .card p {
-      color: var(--muted);
-      margin-bottom: 1.25rem;
+
+    .core-canvas-wrap {
+      background: #06080c;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      height: 112px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+
+    #coreCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
-    .btn {
-      display: inline-block;
-      padding: 0.55rem 1rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--bg);
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #062118;
-      border-color: var(--accent);
-    }
-    .btn:hover { opacity: 0.88; }
-    .links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      font-size: 0.9rem;
-    }
-    .links-row a {
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-    }
-    .links-row a:hover {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-    footer {
-      padding: 1.5rem 0 0;
-      color: var(--muted);
-      font-size: 0.82rem;
+
+    .heat-row {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
+
+    .bar {
+      height: 5px;
+      background: var(--surface);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 18%;
+      background: var(--accent);
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+
+    .keycap {
+      width: 100%;
+      padding: 11px;
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      border: 1px solid var(--accent);
+      border-bottom: 3px solid var(--accent);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.05s ease, border-bottom-width 0.05s ease;
+    }
+
+    .keycap:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .unit-log {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      min-height: 1.4em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hairline Spec Sections */
+    .section {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    @media (max-width: 740px) {
+      .phase-grid { grid-template-columns: 1fr; }
+    }
+
+    .phase-cell {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .phase-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .p1 { color: var(--accent); }
+    .p2 { color: var(--warn); }
+    .p3 { color: var(--cyan); }
+
+    .phase-cell h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .phase-cell p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Spec Table */
+    .spec-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    .spec-key {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .spec-val { color: var(--text); }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .foot-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .foot-links a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="tag">DnK_Project // Developer Hub</span>
-      <h1>Software, Tools &amp; Idle Games</h1>
-      <p>Independent projects built in Purwakarta, Indonesia. Home of PROMPT.EXE for Android.</p>
-    </header>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <img src="icon.png" alt="PROMPT.EXE icon" />
+        <span>DnK_Project</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://santz1994.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <a href="https://github.com/santz1994/prompt_exe/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/santz1994/prompt_exe" target="_blank" rel="noopener">Source</a>
+      </nav>
+    </div>
+  </header>
 
-    <section>
-      <h2>Featured Release</h2>
-      <div class="card">
-        <div class="card-header">
-          <h3>PROMPT.EXE</h3>
-          <span class="mono">Android · Idle / Incremental</span>
-        </div>
-        <p>
-          Boot a local 7B model, manage thermal load, survive rogue packet anomalies, and scale all the way to a Matrioshka Core. Free to play with optional rewarded boosts.
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> ANDROID · v0.6.0 · DIRECTOR'S CUT</div>
+        <h1>PROMPT.EXE</h1>
+        <p class="lead">
+          Boot a local 7B model on an overheating laptop. Fight thermal throttling, balance live API demand, rent cloud racks, and scale into a Matrioshka Core. Zero bloated 3D menus — just monospace telemetry and escalating automation.
         </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/santz1994/prompt_exe/releases" target="_blank" rel="noopener">Download APK / Releases</a>
-          <a class="btn" href="https://github.com/santz1994/prompt_exe" target="_blank" rel="noopener">Source Repository</a>
-          <a class="btn" href="https://github.com/santz1994/prompt_exe/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener">Privacy Policy</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://santz1994.itch.io/" target="_blank" rel="noopener">Get on itch.io</a>
+          <a class="btn" href="https://github.com/santz1994/prompt_exe/releases/latest" target="_blank" rel="noopener">Direct APK (v0.6.0)</a>
+        </div>
+        <div class="meta-strip">Android 6.0+ · 55.5 MB APK · Offline Progress · Built by DnK_Project</div>
+      </div>
+
+      <!-- Interactive Hardware Preview -->
+      <div class="unit" aria-label="Interactive PROMPT.EXE preview">
+        <div class="unit-head">
+          <span class="live">LOCAL 7B DIE</span>
+          <span id="clockTemp">3.4 GHz · 24°C</span>
+        </div>
+        <div class="unit-readout">
+          <span class="unit-tokens"><span id="tokCount">0</span> <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">tok</small></span>
+          <span class="unit-credits" id="credCount">$0.00</span>
+        </div>
+        <div class="core-canvas-wrap">
+          <canvas id="coreCanvas"></canvas>
+        </div>
+        <div class="heat-row">
+          <span>Thermal Load</span>
+          <span id="heatStatus" style="color:var(--accent)">COLD +15%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="heatBar"></div></div>
+        <button class="keycap" id="runBtn" type="button">RUN</button>
+        <div class="unit-log" id="unitLog">&gt; Local 7B loaded. Fan #2 is rattling. Marked as Won't Fix.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">01 / Escalation Architecture</div>
+      <div class="phase-grid">
+        <div class="phase-cell">
+          <div class="phase-num p1">PHASE 01 · LOCAL</div>
+          <h3>Bedroom Silicon</h3>
+          <p>Run prompts, balance API pricing against a live Sparkline demand curve, and surf Cold-Run (+15%) or Thermal Redline (+50%) right below the 95% throttle wall.</p>
+        </div>
+        <div class="phase-cell">
+          <div class="phase-num p2">PHASE 02 · CLOUD</div>
+          <h3>Server Farm &amp; Botnet</h3>
+          <p>Lease cloud GPUs, deploy content botnets to spike demand, counter regulatory scrutiny with PR spin scripts, and fulfill 60-second Data Contracts for streak multipliers.</p>
+        </div>
+        <div class="phase-cell">
+          <div class="phase-num p3">PHASE 03 · SINGULARITY</div>
+          <h3>Matrioshka Core</h3>
+          <p>Launch zero-heat orbital satellites, assimilate the planetary grid, invest Quantum Shards in a 3-branch Skill Tree, and run Prestige Challenge Protocols.</p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Links &amp; Verification</h2>
-      <div class="links-row">
-        <a href="https://github.com/santz1994" target="_blank" rel="noopener">GitHub Profile</a>
-        <a href="/app-ads.txt">app-ads.txt</a>
-        <a href="https://github.com/santz1994/prompt_exe/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener">PROMPT.EXE Privacy Policy</a>
+    <section class="section">
+      <div class="section-title">02 / Technical Specifications</div>
+      <div class="spec-list">
+        <div class="spec-row">
+          <div class="spec-key">THEMES</div>
+          <div class="spec-val">4 solid industrial dark palettes — Obsidian, Slate, Amber CRT, and Midnight.</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">ACTIVE EVENTS</div>
+          <div class="spec-val">Rogue Packet anomalies, 5-second Kernel Override hex puzzles, and 3x–5x Viral AI Hype spikes.</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">PRESTIGE LOOP</div>
+          <div class="spec-val">Quantum Skill Tree (Compute, Market, Singularity) + Overheat, Zero-Trust, and Hands-Off Challenge Protocols.</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">SAVE INTEGRITY</div>
+          <div class="spec-val">Local JSON persistence with SHA-256 signed Base64 export/import and offline yield up to 8 hours.</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">MONETIZATION</div>
+          <div class="spec-val">Free to play. Zero forced interstitials or banners — optional rewarded boosts only.</div>
+        </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <span>&copy; 2026 DnK_Project</span>
-      <span class="mono">santz1994.github.io</span>
-    </footer>
-  </div>
+  <footer class="wrap">
+    <div>&copy; 2026 DnK_Project · Purwakarta, Indonesia</div>
+    <div class="foot-links">
+      <a href="https://santz1994.itch.io/" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://github.com/santz1994/prompt_exe" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/santz1994/prompt_exe/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="/app-ads.txt">app-ads.txt</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('coreCanvas');
+      const ctx = canvas.getContext('2d');
+      const tokEl = document.getElementById('tokCount');
+      const credEl = document.getElementById('credCount');
+      const heatBar = document.getElementById('heatBar');
+      const heatStatus = document.getElementById('heatStatus');
+      const clockTemp = document.getElementById('clockTemp');
+      const unitLog = document.getElementById('unitLog');
+      const runBtn = document.getElementById('runBtn');
+
+      let tokens = 0;
+      let credits = 0;
+      let heat = 18;
+      let shock = 1;
+      let t = 0;
+
+      const lines = [
+        "Local 7B loaded. Fan #2 is rattling. Marked as Won't Fix.",
+        "First $0.10 billed. Someone paid for a haiku about tax law.",
+        "Die warming up. Desk smells faintly like warranty void.",
+        "Running in the redline (+50%). Safety compliance left on read.",
+        "Free compute is a myth. Install the APK for the real thing."
+      ];
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      runBtn.addEventListener('click', () => {
+        const mult = heat >= 85 ? 1.5 : (heat < 30 ? 1.15 : 1.0);
+        tokens += 1 * mult;
+        credits += 0.10 * mult;
+        heat = Math.min(96, heat + 7.5);
+        shock = 0;
+        const idx = Math.min(lines.length - 1, Math.floor(tokens / 4));
+        unitLog.textContent = '> ' + lines[idx];
+      });
+
+      function draw() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        t += 0.018;
+        heat = Math.max(14, heat - 0.14);
+        if (shock < 1) shock = Math.min(1, shock + 0.035);
+
+        const isRed = heat >= 85;
+        const accent = isRed ? '#f59e0b' : '#10b981';
+
+        tokEl.textContent = Math.floor(tokens).toString();
+        credEl.textContent = '$' + credits.toFixed(2);
+        heatBar.style.width = heat.toFixed(1) + '%';
+        heatBar.style.backgroundColor = heat > 94 ? '#ef4444' : accent;
+        heatStatus.textContent = heat > 94 ? 'THROTTLE' : (isRed ? 'REDLINE +50%' : (heat < 30 ? 'COLD +15%' : 'NOMINAL'));
+        heatStatus.style.color = heat > 94 ? '#ef4444' : accent;
+        clockTemp.textContent = (3.2 + (heat / 45)).toFixed(1) + ' GHz · ' + Math.round(heat) + '°C';
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Circuit traces
+        ctx.strokeStyle = '#232a35';
+        ctx.lineWidth = 1.2;
+        const ys = [-16, 0, 16];
+        const travel = (t * 0.6) % 1;
+        ys.forEach((dy, i) => {
+          const y = cy + dy;
+          const elbow = dy === 0 ? 0 : (dy > 0 ? 9 : -9);
+          ctx.beginPath();
+          ctx.moveTo(cx - 24, y);
+          ctx.lineTo(cx - 56, y);
+          ctx.lineTo(cx - 86, y + elbow);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx + 24, y);
+          ctx.lineTo(cx + 56, y);
+          ctx.lineTo(cx + 86, y + elbow);
+          ctx.stroke();
+
+          const lt = (travel + i * 0.33) % 1;
+          const lx = lt < 0.5 ? cx - 24 - lt * 64 : cx - 56 - (lt - 0.5) * 60;
+          const ly = lt < 0.5 ? y : y + (lt - 0.5) * 2 * elbow;
+          const rx = lt < 0.5 ? cx + 24 + lt * 64 : cx + 56 + (lt - 0.5) * 60;
+
+          ctx.fillStyle = accent;
+          ctx.beginPath(); ctx.arc(lx, ly, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(rx, ly, 2, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Microchip body
+        ctx.fillStyle = isRed ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.12)';
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(cx - 22, cy - 22, 44, 44);
+        ctx.strokeRect(cx - 22, cy - 22, 44, 44);
+
+        const p = 1 + Math.sin(t * 3) * 0.08;
+        ctx.strokeRect(cx - 9 * p, cy - 9 * p, 18 * p, 18 * p);
+
+        if (shock < 1) {
+          const eased = 1 - Math.pow(1 - shock, 3);
+          ctx.strokeStyle = accent;
+          ctx.globalAlpha = (1 - eased) * 0.8;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 14 + eased * 64, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
+  </script>
 </body>
 </html>
